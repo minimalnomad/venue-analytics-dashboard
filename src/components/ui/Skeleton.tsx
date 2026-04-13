@@ -1,0 +1,25 @@
+interface SkeletonProps {
+  width?: string;
+  height?: string;
+  borderRadius?: string;
+  className?: string;
+}
+
+export default function Skeleton({
+  width = "100%",
+  height = "20px",
+  borderRadius = "var(--radius-md)",
+  className = "",
+}: SkeletonProps) {
+  return (
+    <div
+      className={`animate-pulse ${className}`}
+      style={{
+        width,
+        height,
+        borderRadius,
+        backgroundColor: "var(--color-bg-hover)",
+      }}
+    />
+  );
+}
