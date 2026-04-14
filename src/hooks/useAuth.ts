@@ -6,8 +6,8 @@ import {
   signInAnonymously,
   signOut,
   GoogleAuthProvider,
-  User,
 } from "firebase/auth";
+import type { User } from "firebase/auth";
 import { auth } from "../lib/firebase";
 
 const googleProvider = new GoogleAuthProvider();
