@@ -1,13 +1,22 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import { useNavigate, useLocation } from "react-router-dom";
 import Button from "../ui/Button";
 
 interface DashboardLayoutProps {
   children: ReactNode;
 }
 
+const TABS = [
+  { label: "Overview", path: "/" },
+  { label: "Customers", path: "/customers" },
+  { label: "Deals", path: "/deals" },
+];
+
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <div
@@ -53,24 +62,26 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           borderBottom: "1px solid var(--color-border)",
         }}
       >
-        {["Overview", "Customers", "Deals"].map((tab) => (
-          <button
-            key={tab}
-            className="px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap"
-            style={{
-              color:
-                tab === "Overview"
+        {TABS.map((tab) => {
+          const isActive = location.pathname === tab.path;
+          return (
+            <button
+              key={tab.path}
+              onClick={() => navigate(tab.path)}
+              className="px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+              style={{
+                color: isActive
                   ? "var(--color-accent)"
                   : "var(--color-text-secondary)",
-              borderBottom:
-                tab === "Overview"
+                borderBottom: isActive
                   ? "2px solid var(--color-accent)"
                   : "2px solid transparent",
-            }}
-          >
-            {tab}
-          </button>
-        ))}
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Main Content */}
