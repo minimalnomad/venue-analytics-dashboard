@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate, useLocation } from "react-router-dom";
 import Button from "../ui/Button";
+import { useTheme } from "../../hooks/useTheme";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -17,6 +18,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div
@@ -48,6 +50,17 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           >
             {user?.isAnonymous ? "Demo Mode" : user?.email}
           </span>
+          <button
+            onClick={toggleTheme}
+            className="text-sm px-2 py-1 rounded-md transition-colors"
+            style={{
+              color: "var(--color-text-secondary)",
+              backgroundColor: "var(--color-bg-hover)",
+            }}
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? "☀️" : "🌙"}
+          </button>
           <Button variant="ghost" size="sm" onClick={logout}>
             Sign out
           </Button>

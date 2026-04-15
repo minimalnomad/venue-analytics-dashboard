@@ -1,9 +1,9 @@
 import type { Customer } from "../../types/venue";
 import { formatCurrency } from "../../utils/formatCurrency";
-import { formatDate } from "../../utils/formatDate";
 import Card from "../ui/Card";
 import Badge from "../ui/Badge";
 import Skeleton from "../ui/Skeleton";
+import { formatDate } from "../../utils/formatData";
 
 interface TopCustomersTableProps {
   customers: Customer[];

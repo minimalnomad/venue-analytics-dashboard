@@ -1,7 +1,7 @@
 import type { Deal } from "../../types/venue";
-import { formatDate } from "../../utils/formatDate";
 import Card from "../ui/Card";
 import Badge from "../ui/Badge";
+import { formatDate } from "../../utils/formatData";
 
 interface DealCardProps {
   deal: Deal;
