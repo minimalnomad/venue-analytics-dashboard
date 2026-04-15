@@ -1,17 +1,46 @@
+import { useState } from "react";
 import { useVenueData } from "../../hooks/useVenueData";
 import {
   formatCurrency,
   formatCurrencyDecimal,
 } from "../../utils/formatCurrency";
+import { aggregateByDay, aggregateByHour } from "../../utils/chartData";
 import KPICard from "./KPICard";
-import Card from "../ui/Card";
+import TimeRangeSelector from "./TimeRangeSelector";
+import RevenueChart from "../charts/RevenueChart";
+
+import PeakHoursHeatmap from "../charts/PeakHoursHeatmap";
+import OrdersChart from "../charts/OrdersChart";
 
 export default function OverviewPage() {
-  const { loading, getDashboardData } = useVenueData();
+  const { orders, loading, getDashboardData } = useVenueData();
+  const [timeRange, setTimeRange] = useState(30);
+
   const data = getDashboardData();
+  const dailyData = aggregateByDay(orders, timeRange);
+  const hourlyData = aggregateByHour(orders);
 
   return (
     <div className="space-y-6">
+      {/* Header + Time Range */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2
+            className="text-lg font-semibold"
+            style={{ color: "var(--color-text-primary)" }}
+          >
+            Overview
+          </h2>
+          <p
+            className="text-sm mt-0.5"
+            style={{ color: "var(--color-text-secondary)" }}
+          >
+            The Golden Wattle — Fortitude Valley, Brisbane
+          </p>
+        </div>
+        <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
+      </div>
+
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard
@@ -40,40 +69,13 @@ export default function OverviewPage() {
         />
       </div>
 
-      {/* Placeholder for charts (Day 3) */}
-      <Card padding="lg">
-        <p
-          className="text-sm font-medium mb-4"
-          style={{ color: "var(--color-text-primary)" }}
-        >
-          📈 Revenue Trend
-        </p>
-        <div
-          className="h-64 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: "var(--color-bg-secondary)" }}
-        >
-          <span style={{ color: "var(--color-text-tertiary)" }}>
-            Chart coming in Day 3
-          </span>
-        </div>
-      </Card>
+      {/* Charts */}
+      <RevenueChart data={dailyData} loading={loading} />
 
-      <Card padding="lg">
-        <p
-          className="text-sm font-medium mb-4"
-          style={{ color: "var(--color-text-primary)" }}
-        >
-          🔥 Peak Hours
-        </p>
-        <div
-          className="h-48 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: "var(--color-bg-secondary)" }}
-        >
-          <span style={{ color: "var(--color-text-tertiary)" }}>
-            Heatmap coming in Day 3
-          </span>
-        </div>
-      </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <OrdersChart data={dailyData} loading={loading} />
+        <PeakHoursHeatmap data={hourlyData} loading={loading} />
+      </div>
     </div>
   );
 }
