@@ -8,7 +8,8 @@ Click "Try Demo" to explore with pre-seeded data — no signup needed.
 
 ## Screenshot
 
-![Dashboard Screenshot](./screenshot.png)
+<img width="2784" height="2120" alt="venue-analytics-dashboard" src="https://github.com/user-attachments/assets/79c54ff2-2c6d-4260-9ec6-dd75bfc92d1e" />
+
 
 ## Features
 
