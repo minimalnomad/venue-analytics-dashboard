@@ -1,73 +1,95 @@
-# React + TypeScript + Vite
+# 📊 Venue Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A real-time analytics dashboard for hospitality venues — track revenue, orders, customer insights, and deal performance. Built with React, TypeScript, Firebase, and Recharts.
 
-Currently, two official plugins are available:
+**[Live Demo →](https://venue-analytics-dashboard.web.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Click "Try Demo" to explore with pre-seeded data — no signup needed.
 
-## React Compiler
+## Screenshot
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Dashboard Screenshot](./screenshot.png)
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Real-time KPIs** — Revenue, orders, covers, and average spend with week-over-week comparison
+- **Revenue & Orders charts** — Interactive area and bar charts with time range filtering (7D/30D/90D)
+- **Peak Hours heatmap** — Visual grid showing order intensity by day and hour
+- **Customer Insights** — New vs returning breakdown, spend distribution, top customers table
+- **Deals management** — Track active/past deals, create new deals with Firestore write
+- **Firebase Auth** — Email/password, Google OAuth, and anonymous demo mode
+- **Dark/Light mode** — Theme toggle with CSS custom properties
+- **Mobile responsive** — Fully usable on phone, tablet, and desktop
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Layer      | Choice                                  |
+| ---------- | --------------------------------------- |
+| Framework  | React 18 + TypeScript                   |
+| Build      | Vite                                    |
+| Styling    | Tailwind CSS v4 + CSS custom properties |
+| Charts     | Recharts                                |
+| Backend    | Firebase (Firestore + Auth + Hosting)   |
+| State      | React hooks + Firestore onSnapshot      |
+| Routing    | React Router v6                         |
+| Deployment | Firebase Hosting                        |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Architecture Decisions
+
+- **Firestore onSnapshot** — Real-time data subscription instead of polling. Dashboard updates instantly when data changes in Firestore
+- **Token-based design system** — CSS custom properties for colors, spacing, and shadows enable dark/light theming with a single attribute toggle
+- **Component-driven** — Reusable UI primitives (Card, Button, Badge, Skeleton) separated from feature components
+- **Custom hooks per domain** — `useVenueData`, `useCustomerData`, `useDealsData` each manage their own Firestore subscription and derived state
+- **Data seeder** — Node.js script generates 90 days of realistic Australian restaurant data with day-of-week and time-of-day patterns
+
+## Data Model
+
+venues/{venueId}
+├── orders/{orderId} — timestamp, items, total, covers, customerId, dealId
+├── customers/{id} — name, email, visits, totalSpend, firstVisit, lastVisit
+└── deals/{dealId} — name, discount%, dates, redemptions, isActive
+
+## AI Usage
+
+This project was built with AI assistance:
+
+- **Claude** — PRD drafting, architecture planning, step-by-step implementation guide, debugging
+- **Cursor** — Code autocompletion, refactoring, inline suggestions
+
+Design decisions, UX flows, data modeling, and architectural choices were made by me. AI accelerated implementation without compromising understanding.
+
+## Getting Started
+
+```bash
+# Clone
+git clone https://github.com/YOUR_USERNAME/venue-analytics-dashboard.git
+cd venue-analytics-dashboard
+
+# Install
+npm install
+
+# Environment variables
+cp .env.example .env.local
+# Add your Firebase config values
+
+# Seed demo data
+npm run seed
+
+# Run
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment Variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable                            | Description                  |
+| ----------------------------------- | ---------------------------- |
+| `VITE_FIREBASE_API_KEY`             | Firebase API key             |
+| `VITE_FIREBASE_AUTH_DOMAIN`         | Firebase Auth domain         |
+| `VITE_FIREBASE_PROJECT_ID`          | Firebase project ID          |
+| `VITE_FIREBASE_STORAGE_BUCKET`      | Firebase storage bucket      |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender ID |
+| `VITE_FIREBASE_APP_ID`              | Firebase app ID              |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## License
+
+MIT
