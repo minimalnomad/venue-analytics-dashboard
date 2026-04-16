@@ -63,7 +63,7 @@ Design decisions, UX flows, data modeling, and architectural choices were made b
 
 ```bash
 # Clone
-git clone https://github.com/YOUR_USERNAME/venue-analytics-dashboard.git
+git clone https://github.com/minimalnomad/venue-analytics-dashboard.git
 cd venue-analytics-dashboard
 
 # Install
